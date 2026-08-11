@@ -8,7 +8,7 @@ import {
   summarizePeriod,
 } from '@/src/domain/finance';
 import { parseMoneyInput } from '@/src/domain/money';
-import { nextRecurringDate, recurringMonthlyEquivalent } from '@/src/domain/recurring';
+import { nextRecurringDate, nextRecurringDateFor, recurringMonthlyEquivalent } from '@/src/domain/recurring';
 import { Account, Category, RecurringRule, Transaction } from '@/src/types/finance';
 
 const account = (id: string, type: Account['type'], initialBalanceCents: number): Account => ({
@@ -131,6 +131,11 @@ describe('recurring rules', () => {
 
   it('advances monthly dates without overflowing February', () => {
     expect(nextRecurringDate(rule)).toBe('2026-02-28');
+  });
+
+  it('calculates the next date for a new recurring movement', () => {
+    expect(nextRecurringDateFor('monthly', 1, '2026-08-31')).toBe('2026-09-30');
+    expect(nextRecurringDateFor('every_n_months', 3, '2026-08-11')).toBe('2026-11-11');
   });
 
   it('normalizes annual recurring costs to a monthly equivalent', () => {

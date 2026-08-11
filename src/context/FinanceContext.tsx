@@ -34,6 +34,7 @@ interface FinanceContextValue {
   updateCategory: (id: string, name: string) => void;
   archiveCategory: (id: string) => void;
   addTransaction: (draft: TransactionDraft) => void;
+  addTransactionWithRecurring: (transactionDraft: TransactionDraft, recurringDraft: RecurringDraft) => void;
   updateTransaction: (id: string, draft: TransactionDraft) => void;
   deleteTransaction: (id: string) => void;
   addRecurringRule: (draft: RecurringDraft) => void;
@@ -138,6 +139,14 @@ export function FinanceProvider({ children }: PropsWithChildren): ReactElement {
     refresh();
   };
 
+  const addTransactionWithRecurring = (transactionDraft: TransactionDraft, recurringDraft: RecurringDraft): void => {
+    repositories.db.withTransactionSync(() => {
+      const rule = repositories.recurring.create(recurringDraft);
+      repositories.transactions.create({ ...transactionDraft, recurringRuleId: rule.id });
+    });
+    refresh();
+  };
+
   const updateTransaction = (id: string, draft: TransactionDraft): void => {
     repositories.transactions.update(id, draft);
     refresh();
@@ -230,6 +239,7 @@ export function FinanceProvider({ children }: PropsWithChildren): ReactElement {
         updateCategory,
         archiveCategory,
         addTransaction,
+        addTransactionWithRecurring,
         updateTransaction,
         deleteTransaction,
         addRecurringRule,

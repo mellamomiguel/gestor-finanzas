@@ -57,6 +57,11 @@ export default function HomeScreen() {
         </Pressable>
       </View>
 
+      <Pressable accessibilityRole="button" accessibilityLabel="Añadir movimiento" onPress={() => router.push('/add-transaction')} style={[styles.fab, { backgroundColor: colors.accent }]}>
+        <Ionicons name="add" size={25} color={colors.ink} />
+        <Text style={[styles.fabText, { color: colors.ink }]}>Movimiento</Text>
+      </Pressable>
+
       {dueRules.length > 0 ? (
         <View style={[styles.dueCard, { backgroundColor: colors.accent, borderColor: colors.accent }]}>
           <View style={styles.dueHeader}>
@@ -127,10 +132,6 @@ export default function HomeScreen() {
         )}
       </View>
 
-      <Pressable accessibilityRole="button" accessibilityLabel="Añadir movimiento" onPress={() => router.push('/add-transaction')} style={[styles.fab, { backgroundColor: colors.accent }]}>
-        <Ionicons name="add" size={25} color={colors.ink} />
-        <Text style={[styles.fabText, { color: colors.ink }]}>Movimiento</Text>
-      </Pressable>
     </PageScroll>
   );
 }
@@ -189,6 +190,6 @@ const styles = StyleSheet.create({
   dueActions: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.md },
   dueButton: { alignItems: 'center', borderRadius: radii.sm, minHeight: 40, justifyContent: 'center', paddingHorizontal: spacing.md },
   dueButtonText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
-  fab: { alignItems: 'center', alignSelf: 'center', borderRadius: radii.pill, bottom: 30, elevation: 4, flexDirection: 'row', gap: 5, paddingHorizontal: spacing.md, paddingVertical: 13, position: 'absolute', shadowColor: '#000', shadowOffset: { height: 4, width: 0 }, shadowOpacity: 0.14, shadowRadius: 8 },
+  fab: { alignItems: 'center', alignSelf: 'center', borderRadius: radii.pill, elevation: 4, flexDirection: 'row', gap: 5, marginBottom: spacing.lg, paddingHorizontal: spacing.md, paddingVertical: 13, shadowColor: '#000', shadowOffset: { height: 4, width: 0 }, shadowOpacity: 0.14, shadowRadius: 8 },
   fabText: { fontSize: 14, fontWeight: '800' },
 });

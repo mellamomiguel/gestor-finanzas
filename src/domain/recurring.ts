@@ -2,15 +2,20 @@ import { Frequency, RecurringRule, Transaction } from '@/src/types/finance';
 import { addDays, addMonths } from '@/src/utils/dates';
 
 export function nextRecurringDate(rule: RecurringRule, fromDate = rule.nextDueDate): string {
-  switch (rule.frequency) {
+  return nextRecurringDateFor(rule.frequency, rule.intervalValue, fromDate);
+}
+
+export function nextRecurringDateFor(frequency: Frequency, intervalValue: number, fromDate: string): string {
+  const interval = Math.max(1, intervalValue);
+  switch (frequency) {
     case 'weekly':
-      return addDays(fromDate, 7 * rule.intervalValue);
+      return addDays(fromDate, 7 * interval);
     case 'monthly':
-      return addMonths(fromDate, rule.intervalValue);
+      return addMonths(fromDate, interval);
     case 'every_n_months':
-      return addMonths(fromDate, Math.max(1, rule.intervalValue));
+      return addMonths(fromDate, interval);
     case 'yearly':
-      return addMonths(fromDate, 12 * rule.intervalValue);
+      return addMonths(fromDate, 12 * interval);
   }
 }
 
