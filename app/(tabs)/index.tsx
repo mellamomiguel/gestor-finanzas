@@ -44,7 +44,7 @@ export default function HomeScreen() {
           <Ionicons name="eye-outline" size={19} color="rgba(255,255,255,0.75)" />
         </View>
         <MoneyAmount cents={overview.totalCents} size="hero" color={colors.white} />
-        <Text style={styles.totalCaption}>{accounts.length === 1 ? 'En una cuenta' : `En ${accounts.filter((account) => !account.isArchived).length} cuentas`}</Text>
+        <Text style={styles.totalCaption}>{accounts.filter((account) => !account.isArchived).length === 1 ? 'En una cuenta' : `En ${accounts.filter((account) => !account.isArchived).length} cuentas`}</Text>
         {overview.hasNegativeBalance ? <Text style={styles.redText}>Estás en números rojos</Text> : null}
       </View>
 

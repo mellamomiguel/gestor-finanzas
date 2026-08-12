@@ -6,7 +6,7 @@ La aplicación es local-first: los datos se guardan en SQLite en el dispositivo 
 
 ## Requisitos
 
-- Node.js compatible con Expo SDK 57.
+- Node.js compatible con Expo SDK 54.
 - npm.
 - Expo Go para probarla en Android o iOS, o un emulador configurado.
 

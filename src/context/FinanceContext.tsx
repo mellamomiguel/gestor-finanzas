@@ -1,4 +1,5 @@
 import { PropsWithChildren, ReactElement, createContext, useContext, useEffect, useState } from 'react';
+import { Appearance } from 'react-native';
 
 import { getDatabase } from '@/src/data/database';
 import { createRepositories, FinanceRepositories } from '@/src/data/repositories';
@@ -30,9 +31,11 @@ interface FinanceContextValue {
   addAccount: (draft: AccountDraft) => void;
   updateAccount: (id: string, draft: Pick<AccountDraft, 'name' | 'type'>) => void;
   archiveAccount: (id: string) => void;
+  restoreAccount: (id: string) => void;
   addCategory: (draft: CategoryDraft) => void;
   updateCategory: (id: string, name: string) => void;
   archiveCategory: (id: string) => void;
+  restoreCategory: (id: string) => void;
   addTransaction: (draft: TransactionDraft) => void;
   addTransactionWithRecurring: (transactionDraft: TransactionDraft, recurringDraft: RecurringDraft) => void;
   updateTransaction: (id: string, draft: TransactionDraft) => void;
@@ -71,6 +74,7 @@ export function FinanceProvider({ children }: PropsWithChildren): ReactElement {
       setRecurringRules(repositories.recurring.findAll());
       const nextSettings = repositories.settings.all();
       setSettings(nextSettings);
+      Appearance.setColorScheme(nextSettings.appearance === 'light' || nextSettings.appearance === 'dark' ? nextSettings.appearance : null);
       setHasCompletedOnboarding(nextSettings.onboarding_completed === 'true');
     } catch (refreshError) {
       console.error(refreshError);
@@ -119,6 +123,11 @@ export function FinanceProvider({ children }: PropsWithChildren): ReactElement {
     refresh();
   };
 
+  const restoreAccount = (id: string): void => {
+    repositories.accounts.restore(id);
+    refresh();
+  };
+
   const addCategory = (draft: CategoryDraft): void => {
     repositories.categories.create(draft);
     refresh();
@@ -131,6 +140,11 @@ export function FinanceProvider({ children }: PropsWithChildren): ReactElement {
 
   const archiveCategory = (id: string): void => {
     repositories.categories.archive(id);
+    refresh();
+  };
+
+  const restoreCategory = (id: string): void => {
+    repositories.categories.restore(id);
     refresh();
   };
 
@@ -235,9 +249,11 @@ export function FinanceProvider({ children }: PropsWithChildren): ReactElement {
         addAccount,
         updateAccount,
         archiveAccount,
+        restoreAccount,
         addCategory,
         updateCategory,
         archiveCategory,
+        restoreCategory,
         addTransaction,
         addTransactionWithRecurring,
         updateTransaction,

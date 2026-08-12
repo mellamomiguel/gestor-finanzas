@@ -15,6 +15,7 @@ import {
   isDateBetween,
   monthRange,
   monthKey,
+  parseLocalDate,
   previousMonth,
 } from '@/src/utils/dates';
 
@@ -268,6 +269,6 @@ export function calculateTopExpenses(
 }
 
 export function calculateDaysRemainingInMonth(today: string): number {
-  const range = monthRange(monthKey());
+  const range = monthRange(monthKey(parseLocalDate(today)));
   return daysBetweenInclusive(today, range.to);
 }

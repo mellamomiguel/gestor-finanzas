@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Appearance, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { PageScroll } from '@/src/components/ui';
 import { useFinance } from '@/src/context/FinanceContext';
@@ -9,7 +9,23 @@ import { useAppColors, radii, spacing } from '@/src/ui/theme';
 export default function SettingsScreen() {
   const colors = useAppColors();
   const router = useRouter();
-  const { accounts, categories, recurringRules } = useFinance();
+  const { accounts, categories, recurringRules, settings, setSetting } = useFinance();
+  const payrollDay = settings.payroll_day;
+  const appearance = settings.appearance ?? 'system';
+  const choosePayrollDay = (): void => {
+    Alert.prompt('Día aproximado de nómina', 'Indica el día del mes (1-31).', (value) => {
+      const day = Number(value);
+      if (Number.isInteger(day) && day >= 1 && day <= 31) setSetting('payroll_day', String(day));
+    }, 'plain-text', payrollDay ?? '');
+  };
+  const chooseAppearance = (): void => {
+    Alert.alert('Apariencia', 'Elige cómo quieres ver la aplicación.', [
+      { text: 'Según el sistema', onPress: () => { Appearance.setColorScheme(null); setSetting('appearance', 'system'); } },
+      { text: 'Claro', onPress: () => { Appearance.setColorScheme('light'); setSetting('appearance', 'light'); } },
+      { text: 'Oscuro', onPress: () => { Appearance.setColorScheme('dark'); setSetting('appearance', 'dark'); } },
+      { text: 'Cancelar', style: 'cancel' },
+    ]);
+  };
   return (
     <PageScroll contentStyle={styles.content}>
       <View style={styles.header}><Text style={[styles.eyebrow, { color: colors.inkMuted }]}>TU ESPACIO</Text><Text style={[styles.title, { color: colors.ink }]}>Ajustes</Text></View>
@@ -20,11 +36,11 @@ export default function SettingsScreen() {
       </SettingsGroup>
       <SettingsGroup title="Datos">
         <SettingsRow icon="archive-outline" title="Copias y exportación" detail="JSON y CSV" onPress={() => router.push('/backup')} />
-        <SettingsRow icon="calendar-outline" title="Día aproximado de nómina" detail="No configurado" onPress={() => undefined} />
+        <SettingsRow icon="calendar-outline" title="Día aproximado de nómina" detail={payrollDay ? `Día ${payrollDay}` : 'No configurado'} onPress={choosePayrollDay} />
       </SettingsGroup>
       <SettingsGroup title="Preferencias">
-        <SettingsRow icon="logo-euro" title="Moneda" detail="EUR · Euro" onPress={() => undefined} />
-        <SettingsRow icon="contrast-outline" title="Apariencia" detail="Según el sistema" onPress={() => undefined} />
+        <SettingsRow icon="logo-euro" title="Moneda" detail="EUR · Euro" onPress={() => Alert.alert('Moneda', 'La aplicación utiliza euros (€) actualmente.')} />
+        <SettingsRow icon="contrast-outline" title="Apariencia" detail={appearance === 'dark' ? 'Oscura' : appearance === 'light' ? 'Clara' : 'Según el sistema'} onPress={chooseAppearance} />
       </SettingsGroup>
       <View style={[styles.aboutCard, { backgroundColor: colors.surface, borderColor: colors.border }]}><View style={[styles.aboutMark, { backgroundColor: colors.primary }]}><Text style={styles.aboutMarkText}>€</Text></View><View style={styles.flex}><Text style={[styles.aboutTitle, { color: colors.ink }]}>Finanzas personales</Text><Text style={[styles.aboutText, { color: colors.inkMuted }]}>Local-first · Tus datos permanecen en este dispositivo.</Text></View><Text style={[styles.version, { color: colors.inkMuted }]}>v1.0</Text></View>
     </PageScroll>

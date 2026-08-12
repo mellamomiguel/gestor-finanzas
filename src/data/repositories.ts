@@ -161,6 +161,10 @@ export class AccountRepository {
   archive(id: string): void {
     this.db.runSync('UPDATE accounts SET is_archived = 1, updated_at = ? WHERE id = ?', new Date().toISOString(), id);
   }
+
+  restore(id: string): void {
+    this.db.runSync('UPDATE accounts SET is_archived = 0, updated_at = ? WHERE id = ?', new Date().toISOString(), id);
+  }
 }
 
 export class CategoryRepository {
@@ -197,6 +201,10 @@ export class CategoryRepository {
 
   archive(id: string): void {
     this.db.runSync('UPDATE categories SET is_archived = 1 WHERE id = ?', id);
+  }
+
+  restore(id: string): void {
+    this.db.runSync('UPDATE categories SET is_archived = 0 WHERE id = ?', id);
   }
 }
 
